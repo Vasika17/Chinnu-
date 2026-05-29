@@ -1,0 +1,205 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Chinnu ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffd1dc,#ffc0cb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:85%;
+    max-width:600px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.1);
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    background:#ff4f81;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+input{
+    padding:12px;
+    width:70%;
+    border-radius:20px;
+    border:2px solid pink;
+}
+
+.hidden{
+    display:none;
+}
+
+h1,h2{
+    color:#ff4f81;
+}
+
+#letter{
+    text-align:left;
+    line-height:1.8;
+    max-height:400px;
+    overflow-y:auto;
+}
+
+.heart{
+    position:absolute;
+    color:pink;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h1>❤️ Is this Chinnu? ❤️</h1>
+
+        <button onclick="showPassword()">Yes 🥺</button>
+        <button onclick="notChinnu()">No 😏</button>
+    </div>
+
+    <!-- NO PAGE -->
+    <div id="intruder" class="hidden">
+        <h2>😾 Yaaru Neenga?</h2>
+        <p>Indha website Chinnu ku mattum dhaan!</p>
+    </div>
+
+    <!-- PASSWORD PAGE -->
+    <div id="passwordPage" class="hidden">
+        <h2>Naan innum nambala 😌</h2>
+        <p>Password enter pannunga ❤️</p>
+
+        <input type="password" id="password">
+
+        <br><br>
+
+        <button onclick="checkPassword()">Unlock ❤️</button>
+
+        <p id="error" style="color:red"></p>
+    </div>
+
+    <!-- LOVE LETTER -->
+    <div id="lovePage" class="hidden">
+
+        <h1>For My Chinnu ❤️</h1>
+
+        <div id="letter">
+
+            <p>
+            Hey Chinnu ❤️,
+
+            Ethu just trial dha nga.
+            Little msg for u!!!
+
+            Nee siricha enakku happy.
+            Nee upset aa irundha enakku kashtama irukkum.
+
+            Un kooda spend panna every moment um enakku precious memory ❤️.
+
+            Sometimes naan solla maaten,
+            aana nee en life la romba mukkiyam.
+
+            Enna purinjukradhukum,
+            support panradhukum,
+            love panradhukum thank you ❤️.
+
+            Namma rendu perum ippadiye sandhoshama,
+            sirichitte,
+            love pannitte irukanum 🥰.
+
+            I Love You So Much Chinnu ❤️
+
+            Forever Yours,
+            💕
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showPassword(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("passwordPage").classList.remove("hidden");
+}
+
+function notChinnu(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("intruder").classList.remove("hidden");
+}
+
+function checkPassword(){
+
+    let pass=document.getElementById("password").value;
+
+    if(pass==="0607"){
+        document.getElementById("passwordPage").classList.add("hidden");
+        document.getElementById("lovePage").classList.remove("hidden");
+    }
+    else{
+        document.getElementById("error").innerText =
+        "Wrong Password 😼 Nee Chinnu illa!";
+    }
+}
+
+setInterval(()=>{
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+},500);
+
+</script>
+
+</body>
+</html>
+```
